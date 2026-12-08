@@ -1,6 +1,6 @@
 <?php
 /**
- * PhpIniSetter. Copyright (c) 2016 Felix Sandström. MIT license.
+ * PhpIniSetter. Copyright (c) 2016 Felix Denbratt. MIT license.
  */
 
 declare(strict_types=1);

@@ -1,6 +1,6 @@
 #!/usr/bin/env php
 <?php
-/** PhpIniSetter. Copyright (c) 2016 Felix Sandström. MIT license. */
+/** PhpIniSetter. Copyright (c) 2016 Felix Denbratt. MIT license. */
 
 use PhpIniSetter\PhpIniSetter;
 use Symfony\Component\Console\Application;

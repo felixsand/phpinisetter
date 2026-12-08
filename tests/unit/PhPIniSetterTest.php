@@ -2,7 +2,7 @@
 /**
  * PhPIniSetter.
  *
- * @copyright Copyright (c) 2016 Felix Sandström
+ * @copyright Copyright (c) 2016 Felix Denbratt
  * @license   MIT
  */
 
