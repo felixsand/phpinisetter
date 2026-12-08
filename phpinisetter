@@ -1,22 +1,21 @@
 #!/usr/bin/env php
 <?php
-/**
- * PhpIniSetter.
- *
- * @copyright Copyright (c) 2016 Felix Sandström
- * @license   MIT
- */
-foreach (array(__DIR__ . '/../../autoload.php', __DIR__ . '/../vendor/autoload.php', __DIR__ . '/vendor/autoload.php') as $file) {
-    if (file_exists($file)) {
-        require $file;
-
-        break;
-    }
-}
+/** PhpIniSetter. Copyright (c) 2016 Felix Sandström. MIT license. */
 
 use PhpIniSetter\PhpIniSetter;
 use Symfony\Component\Console\Application;
 
+// Composer's generated bin proxy provides the autoloader for installed packages.
+$autoload = $GLOBALS['_composer_autoload_path'] ?? __DIR__ . '/vendor/autoload.php';
+if (!is_file($autoload) && basename(dirname(__DIR__)) === 'felixsand' && basename(__DIR__) === 'phpinisetter') {
+    $autoload = dirname(__DIR__, 2) . '/autoload.php';
+}
+if (!is_file($autoload)) {
+    fwrite(STDERR, "Composer autoloader not found. Run composer install.\n");
+    exit(1);
+}
+require $autoload;
+
 $application = new Application('phpIniSetter');
-$application->add(new PhpIniSetter());
-$application->run();
+$application->addCommand(new PhpIniSetter());
+exit($application->run());

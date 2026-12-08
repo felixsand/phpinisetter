@@ -13,25 +13,26 @@ use Symfony\Component\Console\Tester\CommandTester;
 
 /**
  * @author Felix Sandström <http://github.com/felixsand>
- * @coversDefaultClass \PhpIniSetter\PhpIniSetter
  */
 class PhPIniSetterTest extends TestCase
 {
     /**
      * @var string
      */
-    private $phpIniTestFile;
+    private string $phpIniTestFile;
 
     /**
      * @var string
      */
-    private $phpIniTestContent;
+    private string $phpIniTestContent;
 
-    /**
-     */
-    public function setUp()
+    protected function setUp(): void
     {
-        $this->phpIniTestFile = tempnam(sys_get_temp_dir(), 'phpIniSetterTestFile');
+        $path = tempnam(sys_get_temp_dir(), 'phpIniSetterTestFile');
+        if ($path === false) {
+            throw new \RuntimeException('Could not create temporary file.');
+        }
+        $this->phpIniTestFile = $path;
         $this->phpIniTestContent = <<<INI_EOF
 [PHP]
 
@@ -49,13 +50,7 @@ INI_EOF;
         }
     }
 
-    /**
-     * @covers ::configure
-     * @covers ::execute
-     * @covers ::isLineSpecifiedConfigLine
-     * @covers ::getFilePath
-     */
-    public function testPhpIniSetting()
+    public function testPhpIniSetting(): void
     {
         $this->assertEquals($this->phpIniTestContent, file_get_contents($this->phpIniTestFile));
 
@@ -97,52 +92,57 @@ INI_EOF;
         $this->assertEquals($expectedPhpIniContent, file_get_contents($this->phpIniTestFile));
     }
 
-    /**
-     * @covers ::configure
-     * @covers ::execute
-     */
-    public function testNonExistingIniFile()
+    public function testNonExistingIniFile(): void
     {
         $command = new PhpIniSetter();
         $commandTester = new CommandTester($command);
-        $this->assertEquals(-1, $commandTester->execute([
+        $this->assertEquals(1, $commandTester->execute([
             'configKey' => 'bogus_config_one',
             'configValue' => 'Off',
             '--file' => dirname(__FILE__) . '/thisFileShouldNotExist',
         ]));
     }
 
-    /**
-     * @covers ::configure
-     * @covers ::execute
-     */
-    public function testNonWriteableFile()
+    public function testNonWriteableFile(): void
     {
+        if (!file_exists('/dev/random')) {
+            $this->markTestSkipped('Requires a Unix device file.');
+        }
         $command = new PhpIniSetter();
         $commandTester = new CommandTester($command);
-        $this->assertEquals(-1, $commandTester->execute([
+        $this->assertEquals(1, $commandTester->execute([
             'configKey' => 'bogus_config_one',
             'configValue' => 'Off',
             '--file' => '/dev/random',
         ]));
     }
 
-    /**
-     * @covers ::configure
-     * @covers ::execute
-     */
-    public function testNoContentWritten()
+    public function testNoContentWritten(): void
     {
+        if (!file_exists('/dev/null')) {
+            $this->markTestSkipped('Requires a Unix device file.');
+        }
         $command = new PhpIniSetter();
         $commandTester = new CommandTester($command);
-        $this->assertEquals(-1, $commandTester->execute([
+        $this->assertEquals(1, $commandTester->execute([
             'configKey' => 'bogus_config_one',
             'configValue' => 'Off',
             '--file' => '/dev/null',
         ]));
     }
 
-    public function tearDown()
+    public function testInvalidDirectiveReturnsInvalid(): void
+    {
+        $tester = new CommandTester(new PhpIniSetter());
+        $this->assertSame(2, $tester->execute([
+            'configKey' => 'memory_limit',
+            'configValue' => "128M\nother=1",
+            '--file' => $this->phpIniTestFile,
+        ]));
+        $this->assertSame($this->phpIniTestContent, file_get_contents($this->phpIniTestFile));
+    }
+
+    protected function tearDown(): void
     {
         unlink($this->phpIniTestFile);
     }

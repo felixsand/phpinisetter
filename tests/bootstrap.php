@@ -1,3 +1,2 @@
 <?php
-// Init Composer autoloading (handles autoloading for the entire application)
-$loader = require 'vendor/autoload.php';
+require dirname(__DIR__) . '/vendor/autoload.php';

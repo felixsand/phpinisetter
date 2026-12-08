@@ -2,7 +2,11 @@
     "name": "felixsand/phpinisetter",
     "type": "library",
     "description": "Console command for setting php.ini configs",
-    "keywords": ["php.ini","php settings","settings"],
+    "keywords": [
+        "php.ini",
+        "php settings",
+        "settings"
+    ],
     "homepage": "https://github.com/felixsand/phpinisetter",
     "license": "MIT",
     "authors": [
@@ -13,18 +17,29 @@
         }
     ],
     "require": {
-        "php": ">=7.1",
-        "symfony/console": "^3.1"
+        "php": "^8.3",
+        "symfony/console": "^7.4.25"
     },
     "require-dev": {
-        "phpunit/phpunit": "~6.3"
+        "phpunit/phpunit": "^12.5.47"
     },
     "autoload": {
-      "psr-4": {
-          "": "src"
-      }
+        "psr-4": {
+            "PhpIniSetter\\": "src/PhpIniSetter/"
+        }
     },
     "bin": [
         "phpinisetter"
-    ]
+    ],
+    "scripts": {
+        "test": "phpunit",
+        "test:smoke": "@php tests/smoke.php"
+    },
+    "config": {
+        "allow-plugins": false,
+        "sort-packages": true,
+        "platform": {
+            "php": "8.3.0"
+        }
+    }
 }
