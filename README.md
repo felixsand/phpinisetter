@@ -77,4 +77,4 @@ The dependency-free regression suite can also be run with `php tests/smoke.php`.
 
 ## Author and license
 
-Felix Sandström ([GitHub](https://github.com/felixsand)). Licensed under the MIT License; see [LICENSE](LICENSE).
+Felix Denbratt ([GitHub](https://github.com/felixsand)). Licensed under the MIT License; see [LICENSE](LICENSE).
