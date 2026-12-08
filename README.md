@@ -9,7 +9,7 @@ A console command for updating existing `php.ini` files in development, testing 
 ## Requirements
 
 - PHP 8.3 or later within PHP 8.x, on a current security-patched release.
-- Composer 2 and Symfony Console 7.4 LTS (7.4.25 or later).
+- Composer 2 and Symfony Console 7.4 LTS (7.4.24 or later).
 
 Version 2 introduces breaking dependency and exit-code changes; see [CHANGELOG.md](CHANGELOG.md).
 
